@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    container_name: ciams-db
+    restart: always
+    shm_size: 128mb
+    env_file: ".env"
+    ports:
+      - "${DB_PORT}:5432"
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data
+volumes: 
+  postgres_data:
